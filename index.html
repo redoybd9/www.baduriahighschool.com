@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="auto">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>বাদুড়িয়া উচ্চ বিদ্যালয়</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #f6f9ff;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#475569;
+    --primary:#0ea5e9;
+    --primary-2:#0284c7;
+    --ring: rgba(14,165,233,.35);
+    --shadow: 0 10px 30px rgba(2,8,23,.08);
+    --grad: linear-gradient(120deg, #38bdf8, #818cf8 55%, #22d3ee);
+  }
+  :root.dark{
+    --bg:#0b1220;
+    --card:#0f172a;
+    --text:#e5e7eb;
+    --muted:#9aa4b2;
+    --primary:#38bdf8;
+    --primary-2:#22a5e0;
+    --ring: rgba(56,189,248,.35);
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --grad: linear-gradient(120deg, #22d3ee, #60a5fa 60%, #38bdf8);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* Header */
+  .header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(8px);
+    background:color-mix(in oklab, var(--card) 75%, transparent);
+    border-bottom:1px solid color-mix(in oklab, var(--muted) 15%, transparent);
+  }
+  .nav{
+    max-width:1100px;margin:auto;
+    display:flex;align-items:center;gap:16px;justify-content:space-between;
+    padding:12px 18px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+  .brand .logo{
+    width:40px;height:40px;border-radius:12px;
+    background:var(--grad);box-shadow:var(--shadow);
+    display:grid;place-items:center;color:white;font-weight:800;
+  }
+  .menu{display:flex;gap:18px;align-items:center;font-weight:600}
+  .menu a{opacity:.9;padding:8px 10px;border-radius:10px}
+  .menu a.active,.menu a:hover{background:color-mix(in oklab, var(--primary) 18%, transparent)}
+  .right{display:flex;gap:10px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 14px;border-radius:14px;border:1px solid transparent;
+    background:var(--primary);color:white;font-weight:700;box-shadow:var(--shadow);
+  }
+  .btn:hover{background:var(--primary-2)}
+  .iconbtn{
+    width:42px;height:42px;border-radius:12px;
+    display:grid;place-items:center;border:1px solid color-mix(in oklab, var(--muted) 18%, transparent);
+    background:color-mix(in oklab, var(--card) 80%, transparent);cursor:pointer
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;isolation:isolate;
+    min-height:78vh;display:grid;place-items:center;
+    background:
+      radial-gradient(1200px 400px at 10% -10%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 60%),
+      radial-gradient(1200px 400px at 110% 10%, color-mix(in oklab, #818cf8 20%, transparent), transparent 60%);
+  }
+  .hero-inner{max-width:1100px;margin:auto;padding:70px 18px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  .hero h1{
+    font-size:clamp(28px,5vw,48px);line-height:1.15;margin:0 0 8px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent
+  }
+  .subtitle{font-size:clamp(16px,2.5vw,20px);color:var(--muted);margin-bottom:18px}
+  .hero-card{
+    background:var(--card);border:1px solid color-mix(in oklab, var(--muted) 14%, transparent);
+    border-radius:22px;padding:18px;box-shadow:var(--shadow);
+    display:grid;gap:10px
+  }
+  .pill{display:inline-flex;gap:8px;align-items:center;font-weight:700;
+        padding:8px 12px;border-radius:999px;border:1px dashed color-mix(in oklab, var(--primary) 35%, transparent)}
+  .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+  .ghost{background:transparent;color:var(--text);border:1px solid color-mix(in oklab, var(--muted) 25%, transparent)}
+  .stat{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px
+  }
+  .stat .kpi{
+    background:color-mix(in oklab, var(--primary) 10%, transparent);
+    border:1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+    border-radius:14px;padding:14px; text-align:center
+  }
+  .kpi h3{margin:0;font-size:20px}
+  .kpi p{margin:2px 0 0;color:var(--muted);font-weight:600}
+
+  /* Sections */
+  section{padding:70px 18px}
+  .container{max-width:1100px;margin:auto}
+  .section-title{
+    font-size:28px;margin:0 0 10px;text-align:center
+  }
+  .section-sub{color:var(--muted);text-align:center;margin-bottom:22px}
+
+  /* Notice */
+  .notice-wrap{
+    background:var(--card);border:1px solid color-mix(in oklab, var(--muted) 14%, transparent);
+    border-radius:20px;box-shadow:var(--shadow);overflow:hidden
+  }
+  .notice-head{
+    display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
+    background:color-mix(in oklab, var(--primary) 12%, transparent)
+  }
+  .ticker{
+    white-space:nowrap;overflow:hidden
+  }
+  .ticker span{display:inline-block;padding-left:100%;animation:ticker 18s linear infinite}
+  @keyframes ticker{to{transform:translateX(-100%)}}
+  .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:16px}
+  .card{
+    background:linear-gradient(180deg, color-mix(in oklab, var(--card) 92%, transparent), color-mix(in oklab, var(--bg) 85%, transparent));
+    border:1px solid color-mix(in oklab, var(--muted) 12%, transparent);
+    border-radius:16px;padding:14px;display:grid;gap:6px
+  }
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 10px;border-radius:999px;background:color-mix(in oklab, var(--primary) 16%, transparent);border:1px solid color-mix(in oklab, var(--primary) 28%, transparent)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+  .about-img{
+    border-radius:18px;overflow:hidden;border:1px solid color-mix(in oklab, var(--muted) 14%, transparent);
+    box-shadow:var(--shadow)
+  }
+  .about-img img{aspect-ratio:16/10;object-fit:cover}
+  .list{display:grid;gap:10px;margin-top:8px}
+  .list li{list-style:none;padding:10px 12px;border-radius:12px;border:1px dashed color-mix(in oklab, var(--muted) 25%, transparent)}
+
+  /* Gallery */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .photo{
+    position:relative;border-radius:16px;overflow:hidden;border:1px solid color-mix(in oklab, var(--muted) 14%, transparent)
+  }
+  .photo img{height:200px;width:100%;object-fit:cover;transition:transform .35s}
+  .photo:hover img{transform:scale(1.06)}
+  .photo::after{
+    content:"⤢";position:absolute;inset:auto 8px 6px auto;font-weight:900;
+    background:color-mix(in oklab, var(--card) 75%, transparent);padding:4px 8px;border-radius:8px;border:1px solid color-mix(in oklab, var(--muted) 18%, transparent)
+  }
+
+  /* Contact / Footer */
+  .contact{
+    background:radial-gradient(900px 300px at 10% -10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%),
+               radial-gradient(900px 300px at 110% 110%, color-mix(in oklab, #818cf8 18%, transparent), transparent 60%)
+  }
+  .foot{
+    border-top:1px solid color-mix(in oklab, var(--muted) 18%, transparent);
+    padding:22px 18px;text-align:center;color:var(--muted)
+  }
+
+  /* Animations on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Back to top */
+  .top{
+    position:fixed;right:16px;bottom:16px;z-index:60;opacity:0;pointer-events:none;transition:.3s;
+  }
+  .top.show{opacity:1;pointer-events:auto}
+  .top .iconbtn{background:var(--primary);color:#fff;border-color:transparent}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .menu{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">BH</div>
+      <div>
+        বাদুড়িয়া উচ্চ বিদ্যালয়
+        <div style="font-size:12px;color:var(--muted);font-weight:600">চারঘাট, রাজশাহী • প্রতিষ্ঠা ১৯৬৬</div>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#home" class="active">হোম</a>
+      <a href="#notice">নোটিশ</a>
+      <a href="#about">পরিচিতি</a>
+      <a href="#gallery">গ্যালারি</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+    <div class="right">
+      <button id="themeToggle" class="iconbtn" title="Light/Dark">☀️</button>
+      <a href="#notice" class="btn">সর্বশেষ নোটিশ</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="reveal">
+      <span class="pill">🎓 শিক্ষাই জাতির মেরুদণ্ড</span>
+      <h1>স্বাগতম <span style="white-space:nowrap">বাদুড়িয়া উচ্চ বিদ্যালয়ে</span></h1>
+      <p class="subtitle">মানসম্পন্ন শিক্ষা, শৃঙ্খলা ও মানবিক মূল্যবোধে এগিয়ে যাওয়ার প্রতিশ্রুতি।</p>
+      <div class="cta-row">
+        <a href="#notice" class="btn">নোটিশ দেখুন</a>
+        <a href="#about" class="btn ghost">প্রতিষ্ঠান সম্পর্কে</a>
+      </div>
+      <div class="stat">
+        <div class="kpi"><h3>১২০০+</h3><p>ছাত্রছাত্রী</p></div>
+        <div class="kpi"><h3>৪০+</h3><p>শিক্ষক</p></div>
+        <div class="kpi"><h3>৯৮%</h3><p>পাসের হার</p></div>
+      </div>
+    </div>
+    <div class="hero-card reveal" aria-label="তারিখ ও সময় কার্ড">
+      <div class="chip">🗓️ আজকের তারিখ</div>
+      <div id="dateNow" style="font-size:26px;font-weight:800"></div>
+      <div id="timeNow" style="font-size:18px;color:var(--muted);font-weight:700"></div>
+      <div class="chip">☀️ আবহাওয়া (ডেমো)</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="font-size:40px">🌤️</div>
+        <div>
+          <div style="font-weight:800">রাজশাহী</div>
+          <div style="color:var(--muted);font-weight:700">৩২°C • আংশিক মেঘলা</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notice -->
+<section id="notice">
+  <div class="container">
+    <h2 class="section-title reveal">সর্বশেষ নোটিশ</h2>
+    <p class="section-sub reveal">গুরুত্বপূর্ণ আপডেট ও ঘোষণা</p>
+
+    <div class="notice-wrap reveal">
+      <div class="notice-head">
+        <div class="chip">📢 চলতি ঘোষণা</div>
+        <div class="ticker"><span>ভর্তি ফরম বিতরণ ১ সেপ্টেম্বর থেকে • এসএসসি পরীক্ষার্থীদের প্রস্তুতি ক্লাস চলমান • শুক্রবার বার্ষিক ক্রীড়া প্রতিযোগিতা • ওয়েবসাইট বেটা সংস্করণ চালু—ধন্যবাদ!</span></div>
+      </div>
+      <div class="notice-list">
+        <article class="card">
+          <div class="chip">ভর্তি</div>
+          <h3 style="margin:4px 0">২০২৫ শিক্ষাবর্ষে ভর্তি</h3>
+          <p style="margin:0;color:var(--muted)">ফরম বিতরণ: ১–১৫ সেপ্টেম্বর, জমা: ২০ সেপ্টেম্বরের মধ্যে।</p>
+        </article>
+        <article class="card">
+          <div class="chip">পরীক্ষা</div>
+          <h3 style="margin:4px 0">মডেল টেস্ট সূচি</h3>
+          <p style="margin:0;color:var(--muted)">রবিবার-গণিত, সোমবার-বিজ্ঞান, মঙ্গলবার-ইংরেজি (সকাল ১০টা)।</p>
+        </article>
+        <article class="card">
+          <div class="chip">ইভেন্ট</div>
+          <h3 style="margin:4px 0">বার্ষিক ক্রীড়া</h3>
+          <p style="margin:0;color:var(--muted)">শুক্রবার, স্কুল মাঠ • সকল শিক্ষার্থীকে উপস্থিত থাকতে অনুরোধ।</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title reveal">প্রতিষ্ঠান পরিচিতি</h2>
+    <p class="section-sub reveal">সুপ্রাচীন ঐতিহ্য ও আধুনিক মানের সমন্বয়</p>
+
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1571266028243-3716f02f5934?q=80&w=1400&auto=format&fit=crop" alt="School campus">
+      </div>
+      <div class="reveal">
+        <p style="font-size:18px;margin-top:0">
+          ১৯৬৬ সালে প্রতিষ্ঠিত বাদুড়িয়া উচ্চ বিদ্যালয় চারঘাট, রাজশাহীর অন্যতম স্বনামধন্য শিক্ষা প্রতিষ্ঠান।
+          এখানে গুণগত শিক্ষা, সহশিক্ষা, প্রযুক্তি-ভিত্তিক শেখা এবং চরিত্র গঠনে বিশেষ জোর দেওয়া হয়।
+        </p>
+        <ul class="list">
+          <li>🧑‍🏫 অভিজ্ঞ ও প্রশিক্ষিত শিক্ষক মণ্ডলী</li>
+          <li>💻 স্মার্ট ক্লাসরুম ও আইসিটি ল্যাব</li>
+          <li>📚 সমৃদ্ধ লাইব্রেরি ও কো-কারিকুলার ক্লাব</li>
+          <li>🛡️ নিরাপদ ও শৃঙ্খলাবদ্ধ পরিবেশ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="container">
+    <h2 class="section-title reveal">ফটো গ্যালারি</h2>
+    <p class="section-sub reveal">ক্যাম্পাসের কিছু ঝলক</p>
+
+    <div class="grid">
+      <a class="photo reveal" href="#" onclick="openLightbox('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1400&auto=format&fit=crop');return false;">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="">
+      </a>
+      <a class="photo reveal" href="#" onclick="openLightbox('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1400&auto=format&fit=crop');return false;">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop" alt="">
+      </a>
+      <a class="photo reveal" href="#" onclick="openLightbox('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1400&auto=format&fit=crop');return false;">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1200&auto=format&fit=crop" alt="">
+      </a>
+      <a class="photo reveal" href="#" onclick="openLightbox('https://images.unsplash.com/photo-1460518451285-97b6aa326961?q=80&w=1400&auto=format&fit=crop');return false;">
+        <img src="https://images.unsplash.com/photo-1460518451285-97b6aa326961?q=80&w=1200&auto=format&fit=crop" alt="">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-title reveal">যোগাযোগ</h2>
+    <p class="section-sub reveal">প্রশ্ন বা পরামর্শের জন্য আমাদের সাথে যুক্ত থাকুন</p>
+
+    <div class="notice-list">
+      <div class="card reveal">
+        <div class="chip">অফিস</div>
+        <p style="margin:0">📍 চারঘাট, রাজশাহী</p>
+        <p style="margin:0">📞 ০১XXXXXXXXX</p>
+        <p style="margin:0">✉️ info@badoria.edu.bd (ডেমো)</p>
+      </div>
+      <div class="card reveal">
+        <div class="chip">সময়সূচি</div>
+        <p style="margin:0">রবি–বৃহস্পতি: ৮:৩০am – ২:৩০pm</p>
+        <p style="margin:0">শুক্র/শনি: বন্ধ</p>
+      </div>
+      <div class="card reveal">
+        <div class="chip">সোশ্যাল</div>
+        <p style="margin:0">🌐 ফেসবুক পেজ • ইউটিউব চ্যানেল</p>
+        <p style="margin:0;color:var(--muted)">লিংকগুলি প্রকৃত হলে এখানে বসান</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">© ২০২৫ বাদুড়িয়া উচ্চ বিদ্যালয় • তৈরিতে সহায়তায় ❤️</footer>
+
+<!-- Back to top -->
+<div class="top" id="toTop"><button class="iconbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button></div>
+
+<!-- Simple Lightbox -->
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:80">
+  <img id="lbImg" src="" alt="" style="max-width:92vw;max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)">
+</div>
+
+<script>
+/* ----- Theme (light/dark) ----- */
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if(saved){ root.classList.toggle('dark', saved==='dark'); }
+  updateThemeButton();
+
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const d = root.classList.toggle('dark');
+    localStorage.setItem('theme', d?'dark':'light');
+    updateThemeButton();
+  });
+  function updateThemeButton(){
+    const isDark = document.documentElement.classList.contains('dark');
+    document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
+  }
+})();
+
+/* ----- Date & Time ----- */
+function pad(n){return n.toString().padStart(2,'0')}
+function tick(){
+  const d = new Date();
+  const days = ['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'];
+  const months = ['জানু','ফেব্রু','মার্চ','এপ্রি','মে','জুন','জুলাই','আগ','সেপ','অক্টো','নভে','ডিসে'];
+  document.getElementById('dateNow').textContent = `${days[d.getDay()]}, ${pad(d.getDate())} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  document.getElementById('timeNow').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+tick(); setInterval(tick,1000);
+
+/* ----- Scroll reveal ----- */
+const io = new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ----- Menu active on scroll ----- */
+const sections = ['home','notice','about','gallery','contact'];
+const links = [...document.querySelectorAll('.menu a')];
+const spy = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      links.forEach(a=>a.classList.remove('active'));
+      const id = '#'+en.target.id;
+      const found = links.find(a=>a.getAttribute('href')===id);
+      if(found) found.classList.add('active');
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:[0,1]});
+sections.forEach(id=>{ const s=document.getElementById(id); if(s) spy.observe(s); });
+
+/* ----- Back to top toggle ----- */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>500) toTop.classList.add('show'); else toTop.classList.remove('show');
+});
+
+/* ----- Simple lightbox ----- */
+function openLightbox(src){
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lbImg').src = src;
+  lb.style.display='grid';
+}
+window.openLightbox = openLightbox;
+document.getElementById('lightbox').addEventListener('click', e=>{
+  if(e.target.id==='lightbox') e.currentTarget.style.display='none';
+});
+</script>
+</body>
+</html>
